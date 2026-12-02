@@ -4,16 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NoticeLens - Smart Notice Assistant</title>
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
       :root{--primary:#5145e5;--primary-dark:#4035c8;--ink:#172033;--muted:#68738a;--line:#e7eaf2;--surface:#fff;--canvas:#f5f6fc;--soft:#f0efff;--green:#0f9f78}
       *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding:clamp(16px,4vw,44px);font-family:Inter,system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 12% 0%,#e9e8ff 0,transparent 34%),radial-gradient(ellipse at 100% 20%,#e5f5f2 0,transparent 28%),var(--canvas);line-height:1.6}
       button,textarea{font:inherit}.container{width:min(100%,900px);margin:0 auto}header{text-align:center;padding:clamp(24px,5vw,54px) 12px 30px}header:before{content:'✦';display:grid;place-items:center;width:48px;height:48px;margin:0 auto 14px;border-radius:16px;background:var(--soft);color:var(--primary);font-size:25px}header h1{margin:0;color:var(--ink);font-size:clamp(2rem,6vw,3rem);letter-spacing:-.06em;font-weight:800}header p{margin:9px 0 0;color:var(--muted);font-size:clamp(.95rem,2.5vw,1.08rem)}
       .card{background:rgba(255,255,255,.94);border:1px solid rgba(224,227,239,.9);border-radius:22px;padding:clamp(19px,4vw,30px);margin:0 0 22px;box-shadow:0 14px 40px rgba(35,43,82,.07)}.card h2{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:1.2rem;letter-spacing:-.025em}.card h2 .step{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--soft);color:var(--primary);font-size:.85rem;font-weight:700}
-      .hint{margin:-9px 0 16px;color:var(--muted);font-size:.9rem}textarea{display:block;width:100%;min-height:190px;padding:17px 18px;border:1.5px solid var(--line);border-radius:14px;background:#fbfcff;color:var(--ink);font-size: .98rem;line-height:1.65;resize:vertical;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}textarea::placeholder{color:#9aa3b5}textarea:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(81,69,229,.11)}.input-meta{display:flex;justify-content:space-between;gap:12px;margin-top:9px;color:var(--muted);font-size:.78rem}.btn-container{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.btn,.sample-btn{min-height:46px;border-radius:12px;cursor:pointer;font-weight:650;transition:transform .18s,background .18s,box-shadow .18s}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 22px;border:0;background:var(--primary);color:white;box-shadow:0 7px 16px rgba(81,69,229,.2)}.btn:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 10px 20px rgba(81,69,229,.25)}.sample-btn{padding:0 12px;border:1px solid var(--line);background:white;color:var(--primary)}.sample-btn:hover{background:var(--soft)}button:focus-visible,input:focus-visible{outline:3px solid rgba(81,69,229,.3);outline-offset:3px}
-      #results-section{display:none;scroll-margin-top:20px}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.result-box{min-width:0;padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#fff,#fafaff)}.result-box:first-child{grid-column:1/-1}.result-box h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--ink);font-size:.98rem}.result-box h3:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--primary)}#output-summary{color:#475269;font-size:.96rem;overflow-wrap:anywhere}.dates-list li{margin:0 0 11px;padding:2px 0 2px 13px;border-left:3px solid #8b83f5;color:#4d5870;font-size:.91rem;overflow-wrap:anywhere}.dates-list li:last-child{margin-bottom:0}.checklist-item{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;color:#4d5870;font-size:.91rem;overflow-wrap:anywhere}.checklist-item:last-child{margin-bottom:0}.checklist-item input{flex:0 0 auto;width:18px;height:18px;margin:3px 0 0;accent-color:var(--primary);cursor:pointer}.checklist-item input:checked+label{text-decoration:line-through;color:#98a1b2}footer{max-width:650px;margin:28px auto 0;text-align:center;color:#8790a2;font-size:.8rem}
-      @media(max-width:620px){body{padding:12px}.container{width:100%}header{padding:28px 8px 22px}.card{border-radius:18px;margin-bottom:15px}.result-grid{grid-template-columns:1fr}.result-box:first-child{grid-column:auto}.btn-container{align-items:stretch;flex-direction:column-reverse}.btn,.sample-btn{width:100%}.sample-btn{border:0;min-height:40px}.input-meta{font-size:.73rem}}
+      .hint{margin:-9px 0 16px;color:var(--muted);font-size:.9rem}textarea{display:block;width:100%;min-height:190px;padding:17px 18px;border:1.5px solid var(--line);border-radius:14px;background:#fbfcff;color:var(--ink);font-size:.98rem;line-height:1.65;resize:vertical;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}textarea::placeholder{color:#9aa3b5}textarea:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(81,69,229,.11)}.input-meta{display:flex;justify-content:space-between;gap:12px;margin-top:9px;color:var(--muted);font-size:.78rem}.btn,.sample-btn{min-height:46px;border-radius:12px;cursor:pointer;font-weight:650;transition:transform .18s,background .18s,box-shadow .18s}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 22px;border:0;background:var(--primary);color:white;box-shadow:0 7px 16px rgba(81,69,229,.2)}.btn:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 10px 20px rgba(81,69,229,.25)}.sample-btn{padding:0 12px;border:1px solid var(--line);background:white;color:var(--primary)}.sample-btn:hover{background:var(--soft)}button:focus-visible,input:focus-visible{outline:3px solid rgba(81,69,229,.3);outline-offset:3px}
+      #results-section{display:none;scroll-margin-top:20px}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.result-box{min-width:0;padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#fff,#fafaff)}.result-box:first-child{grid-column:1/-1}.result-box h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--ink);font-size:.98rem}.result-box h3:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--primary)}#output-summary{color:#475269;font-size:.96rem;overflow-wrap:anywhere}.dates-list{list-style:none;margin:0;padding:0}.dates-list li{margin:0 0 11px;padding:2px 0 2px 13px;border-left:3px solid #8b83f5;color:#4d5870;font-size:.91rem;overflow-wrap:anywhere}.dates-list li:last-child{margin-bottom:0}#output-checklist{list-style:none;margin:0;padding:0}.checklist-item{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;color:#4d5870;font-size:.91rem;overflow-wrap:anywhere}.checklist-item:last-child{margin-bottom:0}.checklist-item input{flex:0 0 auto;width:18px;height:18px;margin:3px 0 0;accent-color:var(--primary);cursor:pointer}footer{max-width:650px;margin:28px auto 0;text-align:center;color:#8790a2;font-size:.8rem}
+      @media(max-width:620px){body{padding:12px}.container{width:100%}header{padding:28px 8px 22px}.card{border-radius:18px;margin-bottom:15px}.result-grid{grid-template-columns:1fr}.result-box:first-child{grid-column:auto}.btn,.sample-btn{width:100%}.input-meta{font-size:.73rem}}
       @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
       .input-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}.input-tools .btn{margin-left:auto}.upload-label{display:inline-flex;align-items:center}.drop-hint{margin:10px 0 0;color:var(--muted);font-size:.78rem}.drag-active textarea{border-color:var(--primary);background:#f6f5ff;box-shadow:0 0 0 4px rgba(81,69,229,.11)}
@@ -21,7 +20,6 @@
       .insight-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 10px}.insight{padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:#fafaff;min-width:0}.insight-label{display:block;color:var(--muted);font-size:.72rem;margin-bottom:4px}.insight strong{font-size:.91rem;overflow-wrap:anywhere}.priority-normal{color:#0f9f78}.priority-high{color:#d97706}.priority-urgent{color:#dc2626}.progress-track{height:7px;border-radius:20px;background:#eceef5;overflow:hidden;margin:0 0 18px}.progress-track div{height:100%;width:0;background:linear-gradient(90deg,#5145e5,#14b88a);border-radius:20px;transition:width .2s}
       .checklist-item label{flex:1}.checklist-item input:checked+label{text-decoration:line-through;color:#98a1b2}
       @media(max-width:620px){.input-tools{display:grid;grid-template-columns:1fr 1fr}.input-tools .btn{grid-column:1/-1;margin-left:0}.input-tools>*{width:100%;justify-content:center}.results-heading{display:block}.result-actions{margin-top:-6px}.result-actions button{flex:1}.insight-strip{grid-template-columns:1fr}.insight{padding:10px 13px}}
-
     </style>
 </head>
 <body>
@@ -29,7 +27,7 @@
     <div class="container">
         <header>
             <h1>NoticeLens</h1>
-            <p>Smart Notice Understanding & Deadline Assistant</p>
+            <p>Smart Notice Understanding &amp; Deadline Assistant</p>
         </header>
 
         <!-- Input Card -->
@@ -50,45 +48,45 @@
 
         <!-- Output / Results Card -->
         <div class="card" id="results-section">
-            <h2><span class="step">02</span> Your notice breakdown</h2>
-            
+            <div class="results-heading">
+                <h2><span class="step">02</span> Your notice breakdown</h2>
+                <div class="result-actions">
+                    <button type="button" class="sample-btn" id="copy-report">Copy results</button>
+                    <button type="button" class="sample-btn" id="download-report">Download .txt</button>
+                </div>
+            </div>
+
+            <div class="insight-strip">
+                <div class="insight"><span class="insight-label">Notice type</span><strong id="notice-type">—</strong></div>
+                <div class="insight"><span class="insight-label">Priority</span><strong id="notice-priority">—</strong></div>
+                <div class="insight"><span class="insight-label">Tasks completed</span><strong id="task-progress">0 / 0</strong></div>
+            </div>
+            <div class="progress-track"><div id="progress-fill"></div></div>
+
             <div class="result-grid">
-                <!-- Summary Box -->
-                <div class="result-box" style="grid-column: 1 / -1;">
-                    <h3>Summary</h3>
-                    <p id="output-summary" style="font-size: 0.95rem;"></p>
-                </div>
-
-                <!-- Important Dates Box -->
                 <div class="result-box">
-                    <h3>Important Dates & Deadlines</h3>
-                    <ul class="dates-list" id="output-dates">
-                        <!-- Dynamic Dates -->
-                    </ul>
+                    <h3>Summary</h3>
+                    <p id="output-summary" style="font-size: 0.95rem; margin: 0;"></p>
                 </div>
 
-                <!-- Important Timings Box -->
+                <div class="result-box">
+                    <h3>Important Dates &amp; Deadlines</h3>
+                    <ul class="dates-list" id="output-dates"></ul>
+                </div>
+
                 <div class="result-box">
                     <h3>Important Timings</h3>
-                    <ul class="dates-list" id="output-timings">
-                        <!-- Dynamic Timings -->
-                    </ul>
+                    <ul class="dates-list" id="output-timings"></ul>
                 </div>
 
-                <!-- Locations Box -->
                 <div class="result-box">
-                    <h3>Locations & Venues</h3>
-                    <ul class="dates-list" id="output-locations">
-                        <!-- Dynamic Locations -->
-                    </ul>
+                    <h3>Locations &amp; Venues</h3>
+                    <ul class="dates-list" id="output-locations"></ul>
                 </div>
 
-                <!-- Action Checklist Box -->
                 <div class="result-box">
                     <h3>Action Checklist</h3>
-                    <ul id="output-checklist">
-                        <!-- Dynamic Checklist -->
-                    </ul>
+                    <ul id="output-checklist"></ul>
                 </div>
             </div>
         </div>
@@ -138,8 +136,7 @@ Please feel free to approach the counselling team whenever you need support. You
         let latestReport = "";
 
         noticeInput.addEventListener("input", () => {
-            charCount.textContent =
-                `${noticeInput.value.length.toLocaleString()} / 20,000`;
+            charCount.textContent = `${noticeInput.value.length.toLocaleString()} / 20,000`;
         });
 
         loadSampleBtn.addEventListener("click", () => {
@@ -147,7 +144,6 @@ Please feel free to approach the counselling team whenever you need support. You
             noticeInput.dispatchEvent(new Event("input"));
             noticeInput.focus();
         });
-
 
         // Import plain-text notices from a .txt file.
         fileInput.addEventListener("change", async () => {
@@ -208,7 +204,7 @@ Please feel free to approach the counselling team whenever you need support. You
         function detectNoticeType(text) {
             const rules = [
                 ["Examination", /exam|assessment|hall ticket|semester|internal marks|timetable/i],
-                ["Event", /event|fest|workshop|seminar|competition| ಕಾರ್ಯಕ್ರಮ|registration/i],
+                ["Event", /event|fest|workshop|seminar|competition|ಕಾರ್ಯಕ್ರಮ|registration/i],
                 ["Counselling", /counsell?ing|mental health|well-being|therapy/i],
                 ["Fee / Payment", /fee|payment|tuition|scholarship|fine|dues/i],
                 ["Attendance", /attendance|absence|shortage|minimum attendance/i],
@@ -314,7 +310,7 @@ Please feel free to approach the counselling team whenever you need support. You
         function extractTimings(sentences) {
             const time = String.raw`\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)`;
             const rangePattern = new RegExp(
-                String.raw`\b${time}\s*(?:-|–|—|to|until|till)\s*${time}\b`,
+                String.raw`\b${time}\s*(?:-|–|—|to|until|till)\s*${time}`,
                 "gi"
             );
             const found = [];
@@ -440,11 +436,11 @@ Please feel free to approach the counselling team whenever you need support. You
 
             updateTaskProgress();
 
-            const dateText = dates.length ? dates.map(item => `- ${item.date}: ${item.context}`).join("\\n") : "- No dates detected";
-            const timingText = timings.length ? timings.map(item => `- ${item.range}: ${item.context}`).join("\\n") : "- No timings detected";
-            const locationText = locations.length ? locations.map(item => `- ${item}`).join("\\n") : "- No locations detected";
-            const actionText = actions.length ? actions.map(item => `- ${item}`).join("\\n") : "- No action items detected";
-            latestReport = `NOTICELENS ANALYSIS\\n\\nNOTICE TYPE: ${noticeTypeOutput.textContent}\\nPRIORITY: ${priority.label}\\n\\nSUMMARY\\n${outputSummary.textContent}\\n\\nIMPORTANT DATES\\n${dateText}\\n\\nIMPORTANT TIMINGS\\n${timingText}\\n\\nLOCATIONS & VENUES\\n${locationText}\\n\\nACTION CHECKLIST\\n${actionText}\\n\\nPlease verify all extracted information against the original official notice.`;
+            const dateText = dates.length ? dates.map(item => `- ${item.date}: ${item.context}`).join("\n") : "- No dates detected";
+            const timingText = timings.length ? timings.map(item => `- ${item.range}: ${item.context}`).join("\n") : "- No timings detected";
+            const locationText = locations.length ? locations.map(item => `- ${item}`).join("\n") : "- No locations detected";
+            const actionText = actions.length ? actions.map(item => `- ${item}`).join("\n") : "- No action items detected";
+            latestReport = `NOTICELENS ANALYSIS\n\nNOTICE TYPE: ${noticeTypeOutput.textContent}\nPRIORITY: ${priority.label}\n\nSUMMARY\n${outputSummary.textContent}\n\nIMPORTANT DATES\n${dateText}\n\nIMPORTANT TIMINGS\n${timingText}\n\nLOCATIONS & VENUES\n${locationText}\n\nACTION CHECKLIST\n${actionText}\n\nPlease verify all extracted information against the original official notice.`;
 
             resultsSection.style.display = "block";
             resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
