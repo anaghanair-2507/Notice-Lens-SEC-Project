@@ -191,7 +191,7 @@
     <div class="container">
         <header>
             <h1>NoticeLens</h1>
-            <p>AI-Powered Smart Notice Understanding & Deadline Assistant</p>
+            <p>Smart Notice Understanding & Deadline Assistant</p>
         </header>
 
         <!-- Input Card -->
@@ -206,7 +206,7 @@
 
         <!-- Output / Results Card -->
         <div class="card" id="results-section">
-            <h2>✨ AI-Generated Analysis</h2>
+            <h2>✨ Notice Analysis</h2>
             
             <div class="result-grid">
                 <!-- Summary Box -->
@@ -234,65 +234,145 @@
         </div>
 
         <footer>
-            <p>Always verify extracted information against the original official college notice[span_0](start_span)[span_0](end_span).</p>
+            <p>This browser-based demo extracts likely dates and action items. Always verify them against the original official college notice.</p>
         </footer>
     </div>
 
     <script>
-        // Sample text from your presentation proposal
         const sampleText = "Internal assessment examinations commence on 15 November 2026. Students must carry their college ID cards and hall tickets. Students with pending attendance requirements must contact their faculty coordinators before 10 November 2026.";
 
-        const loadSampleBtn = document.getElementById('load-sample');
-        const analyseBtn = document.getElementById('analyse-btn');
-        const noticeInput = document.getElementById('notice-input');
-        const resultsSection = document.getElementById('results-section');
-        
-        const outputSummary = document.getElementById('output-summary');
-        const outputDates = document.getElementById('output-dates');
-        const outputChecklist = document.getElementById('output-checklist');
+        const loadSampleBtn = document.getElementById("load-sample");
+        const analyseBtn = document.getElementById("analyse-btn");
+        const noticeInput = document.getElementById("notice-input");
+        const resultsSection = document.getElementById("results-section");
+        const outputSummary = document.getElementById("output-summary");
+        const outputDates = document.getElementById("output-dates");
+        const outputChecklist = document.getElementById("output-checklist");
 
-        // Load sample text handler
-        loadSampleBtn.addEventListener('click', () => {
+        loadSampleBtn.addEventListener("click", () => {
             noticeInput.value = sampleText;
+            noticeInput.focus();
         });
 
-        // Analyse button click handler
-        analyseBtn.addEventListener('click', () => {
+        function escapeHTML(value) {
+            return value.replace(/[&<>"']/g, character => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;",
+                '"': "&quot;", "'": "&#39;"
+            })[character]);
+        }
+
+        function getSentences(text) {
+            return text
+                .replace(/\s+/g, " ")
+                .split(/(?<=[.!?])\s+|\n+/)
+                .map(sentence => sentence.trim())
+                .filter(Boolean);
+        }
+
+        function extractDates(text, sentences) {
+            const datePattern = /\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(?:st|nd|rd|th)?|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b/gi;
+            const found = [];
+            const seen = new Set();
+
+            sentences.forEach(sentence => {
+                const matches = sentence.match(datePattern);
+                if (!matches) return;
+                matches.forEach(date => {
+                    const key = date.toLowerCase();
+                    if (!seen.has(key)) {
+                        seen.add(key);
+                        found.push({ date, context: sentence });
+                    }
+                });
+            });
+
+            // Also identify relative deadline phrases such as "within 3 days".
+            const relativePattern = /\b(?:within\s+\d+\s+(?:hours?|days?|weeks?)|by\s+(?:tomorrow|today|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday))\b/gi;
+            sentences.forEach(sentence => {
+                const matches = sentence.match(relativePattern);
+                if (!matches) return;
+                matches.forEach(date => {
+                    const key = date.toLowerCase();
+                    if (!seen.has(key)) {
+                        seen.add(key);
+                        found.push({ date, context: sentence });
+                    }
+                });
+            });
+            return found;
+        }
+
+        function extractActions(sentences) {
+            const actionWords = /\b(must|should|required|need to|needs to|submit|carry|bring|attend|contact|inform|register|complete|upload|pay|collect|report|visit|apply|ensure|remember)\b/i;
+            const actions = [];
+            const seen = new Set();
+
+            sentences.forEach(sentence => {
+                if (actionWords.test(sentence)) {
+                    const clean = sentence.replace(/^[\s•*-]+/, "").trim();
+                    const key = clean.toLowerCase();
+                    if (!seen.has(key)) {
+                        seen.add(key);
+                        actions.push(clean);
+                    }
+                }
+            });
+            return actions;
+        }
+
+        function analyseNotice() {
             const text = noticeInput.value.trim();
-            if(!text) {
-                alert('Please paste a notice first!');
+
+            if (!text) {
+                alert("Please paste a notice first!");
+                noticeInput.focus();
                 return;
             }
 
-            // Simulate parsing/AI generation (Replace this block with your Node.js backend fetch call later)
-            // For presentation/demo purposes, this parses sample-like structures gracefully:
-            
-            resultsSection.style.display = 'block';
-            resultsSection.scrollIntoView({ behavior: 'smooth' });
+            const sentences = getSentences(text);
+            const dates = extractDates(text, sentences);
+            const actions = extractActions(sentences);
 
-            if (text.includes("Internal assessment")) {
-                // Pre-baked demo output matching presentation example
-                outputSummary.textContent = "Internal exams begin on 15 November. Bring your ID card and hall ticket[span_1](start_span)[span_1](end_span).";
-                
-                outputDates.innerHTML = `
-                    <li><strong>10 November:</strong> Attendance issue deadline[span_2](start_span)[span_2](end_span)</li>
-                    <li><strong>15 November:</strong> Exams begin[span_3](start_span)[span_3](end_span)</li>
-                `;
+            const summary = sentences.slice(0, 2).join(" ");
+            outputSummary.textContent = summary || "The notice has been read, but no summary could be generated.";
 
-                outputChecklist.innerHTML = `
-                    <li class="checklist-item"><input type="checkbox"> Contact faculty if attendance is pending[span_4](start_span)[span_4](end_span)</li>
-                    <li class="checklist-item"><input type="checkbox"> Arrange ID card and hall ticket[span_5](start_span)[span_5](end_span)</li>
-                `;
+            outputDates.innerHTML = "";
+            if (dates.length) {
+                dates.forEach(item => {
+                    const li = document.createElement("li");
+                    li.innerHTML = `<strong>${escapeHTML(item.date)}:</strong> ${escapeHTML(item.context)}`;
+                    outputDates.appendChild(li);
+                });
             } else {
-                // Generic fallback processing block for any custom text pasted
-                outputSummary.textContent = "Notice processed successfully. Key guidelines extracted from text.";
-                outputDates.innerHTML = `<li>Refer to the primary text for specific timeline markers.</li>`;
-                outputChecklist.innerHTML = `
-                    <li class="checklist-item"><input type="checkbox"> Review official notice details carefully.</li>
-                    <li class="checklist-item"><input type="checkbox"> Note down mentioned dates.</li>
-                `;
+                const li = document.createElement("li");
+                li.textContent = "No clear dates or deadlines were detected in this notice.";
+                outputDates.appendChild(li);
             }
-        });
+
+            outputChecklist.innerHTML = "";
+            if (actions.length) {
+                actions.forEach(action => {
+                    const li = document.createElement("li");
+                    li.className = "checklist-item";
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.setAttribute("aria-label", "Mark task complete");
+                    const label = document.createElement("label");
+                    label.textContent = action;
+                    li.append(checkbox, label);
+                    outputChecklist.appendChild(li);
+                });
+            } else {
+                const li = document.createElement("li");
+                li.textContent = "No specific action items were detected. Review the notice manually.";
+                outputChecklist.appendChild(li);
+            }
+
+            resultsSection.style.display = "block";
+            resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        analyseBtn.addEventListener("click", analyseNotice);
     </script>
 </body>
 </html>
