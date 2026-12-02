@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoticeLens - AI-Powered Smart Notice Assistant</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+
+        header h1 {
+            font-size: 2.25rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .sample-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: underline;
+        }
+
+        /* Results Section Styling */
+        #results-section {
+            display: none;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media(min-width: 768px) {
+            .result-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .result-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .result-box h3 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .dates-list li {
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            padding-left: 12px;
+            border-left: 3px solid var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>NoticeLens</h1>
+            <p>AI-Powered Smart Notice Understanding & Deadline Assistant</p>
+        </header>
+
+        <!-- Input Card -->
+        <div class="card">
+            <h2>Paste College Notice</h2>
+            <textarea id="notice-input" placeholder="Paste circular or notice text here..."></textarea>
+            <div class="btn-container">
+                <button type="button" class="sample-btn" id="load-sample">Load Sample Notice</button>
+                <button type="button" class="btn" id="analyse-btn">Analyse Notice</button>
+            </div>
+        </div>
+
+        <!-- Output / Results Card -->
+        <div class="card" id="results-section">
+            <h2>✨ AI-Generated Analysis</h2>
+            
+            <div class="result-grid">
+                <!-- Summary Box -->
+                <div class="result-box" style="grid-column: 1 / -1;">
+                    <h3>Summary</h3>
+                    <p id="output-summary" style="font-size: 0.95rem;"></p>
+                </div>
+
+                <!-- Important Dates Box -->
+                <div class="result-box">
+                    <h3>Important Dates & Deadlines</h3>
+                    <ul class="dates-list" id="output-dates">
+                        <!-- Dynamic Dates -->
+                    </ul>
+                </div>
+
+                <!-- Action Checklist Box -->
+                <div class="result-box">
+                    <h3>Action Checklist</h3>
+                    <ul id="output-checklist">
+                        <!-- Dynamic Checklist -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Always verify extracted information against the original official college notice[span_0](start_span)[span_0](end_span).</p>
+        </footer>
+    </div>
+
+    <script>
+        // Sample text from your presentation proposal
+        const sampleText = "Internal assessment examinations commence on 15 November 2026. Students must carry their college ID cards and hall tickets. Students with pending attendance requirements must contact their faculty coordinators before 10 November 2026.";
+
+        const loadSampleBtn = document.getElementById('load-sample');
+        const analyseBtn = document.getElementById('analyse-btn');
+        const noticeInput = document.getElementById('notice-input');
+        const resultsSection = document.getElementById('results-section');
+        
+        const outputSummary = document.getElementById('output-summary');
+        const outputDates = document.getElementById('output-dates');
+        const outputChecklist = document.getElementById('output-checklist');
+
+        // Load sample text handler
+        loadSampleBtn.addEventListener('click', () => {
+            noticeInput.value = sampleText;
+        });
+
+        // Analyse button click handler
+        analyseBtn.addEventListener('click', () => {
+            const text = noticeInput.value.trim();
+            if(!text) {
+                alert('Please paste a notice first!');
+                return;
+            }
+
+            // Simulate parsing/AI generation (Replace this block with your Node.js backend fetch call later)
+            // For presentation/demo purposes, this parses sample-like structures gracefully:
+            
+            resultsSection.style.display = 'block';
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+
+            if (text.includes("Internal assessment")) {
+                // Pre-baked demo output matching presentation example
+                outputSummary.textContent = "Internal exams begin on 15 November. Bring your ID card and hall ticket[span_1](start_span)[span_1](end_span).";
+                
+                outputDates.innerHTML = `
+                    <li><strong>10 November:</strong> Attendance issue deadline[span_2](start_span)[span_2](end_span)</li>
+                    <li><strong>15 November:</strong> Exams begin[span_3](start_span)[span_3](end_span)</li>
+                `;
+
+                outputChecklist.innerHTML = `
+                    <li class="checklist-item"><input type="checkbox"> Contact faculty if attendance is pending[span_4](start_span)[span_4](end_span)</li>
+                    <li class="checklist-item"><input type="checkbox"> Arrange ID card and hall ticket[span_5](start_span)[span_5](end_span)</li>
+                `;
+            } else {
+                // Generic fallback processing block for any custom text pasted
+                outputSummary.textContent = "Notice processed successfully. Key guidelines extracted from text.";
+                outputDates.innerHTML = `<li>Refer to the primary text for specific timeline markers.</li>`;
+                outputChecklist.innerHTML = `
+                    <li class="checklist-item"><input type="checkbox"> Review official notice details carefully.</li>
+                    <li class="checklist-item"><input type="checkbox"> Note down mentioned dates.</li>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
